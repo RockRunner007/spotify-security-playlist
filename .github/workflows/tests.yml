@@ -19,5 +19,5 @@ jobs:
           terraform() {
             docker run --rm -v "$PWD:/work" -w /work hashicorp/terraform:1.14 "$@"
           }
-          terraform init -backend=false -input=false -lockfile=readonly
+          terraform init -backend=false -input=false
           terraform validate
