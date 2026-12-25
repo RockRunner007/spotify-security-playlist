@@ -1,0 +1,23 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the Terraform files
+        run: |
+          terraform() {
+            docker run --rm -v "$PWD:/work" -w /work hashicorp/terraform:1.14 "$@"
+          }
+          terraform init -backend=false -input=false -lockfile=readonly
+          terraform validate
